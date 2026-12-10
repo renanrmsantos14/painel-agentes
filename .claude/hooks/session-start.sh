@@ -1,7 +1,7 @@
 #!/bin/bash
 # SessionStart: prepara a VM das sessões cloud do Claude Code (Node 24, pnpm, deps, typecheck).
-# Roda aqui, e não no setup script do ambiente, porque as variáveis do ambiente (ex.: NODE_AUTH_TOKEN)
-# só existem dentro da sessão. Localmente (fora da nuvem) não faz nada.
+# Roda aqui, e não no setup script do ambiente, porque só a sessão tem o $CLAUDE_ENV_FILE (PATH do Node 24).
+# Localmente (fora da nuvem) não faz nada. O filtro de 'authtoken' no resumo é defesa, caso um token entre no log.
 set -uo pipefail
 [ "${CLAUDE_CODE_REMOTE:-}" = "true" ] || exit 0
 

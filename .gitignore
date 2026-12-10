@@ -11,3 +11,4 @@ public/mock-pending.json
 !.claude/hooks/
 !.claude/settings.json
 !.claude/launch.json
+.verificacao/
