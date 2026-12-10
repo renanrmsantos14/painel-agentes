@@ -6,3 +6,8 @@ src-tauri/gen/
 public/mock-runs.json
 public/mock-pending.json
 .memsearch/
+.claude/*
+!.claude/skills/
+!.claude/hooks/
+!.claude/settings.json
+!.claude/launch.json
