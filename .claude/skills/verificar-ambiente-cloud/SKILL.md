@@ -6,7 +6,7 @@ description: "Verifica o preparo da VM das sessões cloud do Claude Code: hook S
 
 ## Cobre
 - `scripts/cloud-setup.sh`: Node 24 pelo nvm (o da imagem em `/opt/nvm` ou um novo em `~/.nvm`), PATH no `$CLAUDE_ENV_FILE`, pnpm 10 pelo corepack, `pnpm install --frozen-lockfile`, termina com `pnpm exec tsc --noEmit`. Versões iguais às do `.github/workflows/release.yml`; se o CI mudar, mude o script.
-- `.claude/hooks/session-start.sh` + `.claude/settings.json` (SessionStart, matcher `startup|resume`, timeout 600 s): roda o setup só com `CLAUDE_CODE_REMOTE=true`, log em `/tmp/cloud-setup.log` (`CLOUD_SETUP_LOG` troca o caminho nos testes), nunca bloqueia a sessão.
+- `.claude/hooks/session-start.sh` + `.claude/settings.json` (SessionStart, matcher `startup|resume`, timeout 1200 s): roda o setup só com `CLAUDE_CODE_REMOTE=true`, log em `/tmp/cloud-setup.log` (`CLOUD_SETUP_LOG` troca o caminho nos testes), nunca bloqueia a sessão.
 - `.gitignore`: `.claude/*` com exceções `skills/`, `hooks/`, `settings.json`, `launch.json`. `.gitattributes`: `*.sh` com LF.
 - O que roda ou não na VM, porta, mocks e comandos proibidos: seção "Ambiente cloud" do `CLAUDE.md` (fonte única).
 
